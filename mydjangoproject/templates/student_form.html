@@ -1,0 +1,20 @@
+<html>
+
+<head>
+    <title>{{ title }}</title>
+</head>
+
+<body>
+    {% include 'menu.html' %}
+    <h1>{{ title }}</h1>
+    <form method="post">
+        {% csrf_token %}
+        <table>
+            {{ form.as_table }}
+        </table>
+        <button type="submit">Save</button>
+    </form>
+    <p><a href="/students/">Back to Students</a></p>
+</body>
+
+</html>

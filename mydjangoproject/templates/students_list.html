@@ -1,0 +1,49 @@
+<html>
+
+<head>
+    <title>Students</title>
+</head>
+
+<body>
+    {% include 'menu.html' %}
+    <h1>Students</h1>
+    <p><a href="/students/add/">Add New Student</a></p>
+
+    {% if students %}
+    <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.mobile }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.address }}</td>
+                <td>
+                    <a href="/students/{{ student.id }}/edit/">Edit</a> |
+                    <a href="/students/{{ student.id }}/delete/">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No students found.</p>
+    {% endif %}
+</body>
+
+</html>
+</main>
+</body>
+
+</html>

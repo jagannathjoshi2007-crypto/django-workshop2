@@ -1,0 +1,18 @@
+<html>
+
+<head>
+    <title>Delete Student</title>
+</head>
+{% include 'menu.html' %}
+
+<body>
+    <h1>Delete Student</h1>
+    <p>Are you sure you want to delete <strong>{{ student.name }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Yes, delete</button>
+        <a href="/students/">Cancel</a>
+    </form>
+</body>
+
+</html>

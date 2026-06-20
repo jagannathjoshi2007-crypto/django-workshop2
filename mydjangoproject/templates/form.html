@@ -1,0 +1,42 @@
+<html>
+
+<head>
+    <title>Form</title>
+</head>
+
+<body>
+    {% include 'menu.html' %}
+    <h1>Form</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <label for="first_value">First Value:</label>
+        <input type="number" id="first_value" name="first_value" required>
+        <label for="second_value">Second Value:</label>
+        <input type="number" id="second_value" name="second_value" required>
+        <button type="submit">Calculate Sum</button>
+    </form>
+
+    {% if result %}
+    <p>Result: {{ result }}</p>
+    {% endif %}
+
+    {% if error %}
+    <p>{{ error }}</p>
+    {% endif %}
+</body>
+
+</html>
+<div class="message error">
+    <strong>Error:</strong> {{ error }}
+</div>
+{% endif %}
+
+{% if result is not None %}
+<div class="message success" style="text-align: center; font-size: 1.2em;">
+    <strong>Result:</strong> The sum is <strong>{{ result }}</strong>
+</div>
+{% endif %}
+</main>
+</body>
+
+</html>
